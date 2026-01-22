@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('phone')->nullable();
-            $table->timestamp('last_visit_at')->nullable();
+            $table->string('customerName');
+            $table->string('customerPhone')->nullable();
+            #$table->timestamp('last_visit_at')->nullable();
             $table->timestamps();
         });
     }

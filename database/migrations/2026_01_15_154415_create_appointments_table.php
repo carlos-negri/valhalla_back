@@ -13,13 +13,11 @@ return new class extends Migration
     {
         Schema::create('appointments', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('customer_id');
-            $table->unsignedBigInteger('barber_id');
-            $table->dateTime('date');
+            $table->string('descricao')->nullable();
+            $table->dateTime('data_hora_inicio');
+            $table->dateTime('data_hora_fim');
+            $table->foreignId('customerId')->constrained('customers')->onDelete('cascade');
             $table->timestamps();
-
-            $table->foreign('customer_id')->references('id')->on('customers')->onDelete('cascade');
-            $table->foreign('barber_id')->references('id')->on('barbers')->onDelete('cascade');
         });
     }
 
